@@ -84,4 +84,6 @@ Go to `Sketch > Include Library > Manage Libraries` and search for **ESP Mail Cl
 
 * v1.0.3 -- Negative numbers for RH offset are accepted.  The SW version string has been updated to match this tag.
 
-* v.1.1.0 -- Although it is believed the sensor configures itself this way by default, the battery fuel gauge, during configuration, is instructed to use its internal temperature sensor for temperature compensation.  
+* v1.1.0 -- Although it is believed the sensor configures itself this way by default, the battery fuel gauge, during configuration, is instructed to use its internal temperature sensor for temperature compensation.  
+
+* v1.2.0 -- The source code was updated to reflect the fact that SEN_PWR_EN and PB_INPUT were swapped on the PCB by way of cutting traces and white wires.  The external push button could not wake the processor from deep sleep if the button feeds into IO1 (where it was originally).  It can, however, wake the processor from deep sleep if it instead feeds into IO3 (a pin that was originally consumed by SEN_PWR_EN_n). So, in the end, SEN_PWR_EN_n was moved to IO1 while PB_INPUT was moved to IO3.  A test was conducted to confirm that the processor could then be woken up from deep sleep.    

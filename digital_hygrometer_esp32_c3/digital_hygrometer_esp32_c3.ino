@@ -124,15 +124,11 @@ APP     app;
  * button feeds into IO1.
  * 
  * The wakeup IO needs to be defined as a mask,
- * it was empirically determined that this value is one based.  Therefor, the mask
+ * it was empirically determined that this value is one based.  Therefore, the mask
  * shall be 0 for GPIO0, 1 for GPIO1, and so on and so forth.  
  * 
- * 
- // This is how to place the ESP32 into deep sleep 
- //                               Value in uS  
- //                                 |  
- // esp_sleep_enable_timer_wakeup(1000);
- // esp_deep_sleep_start();  //This will put the module into deep sleep
+ * See setup routine for how this 
+ * feature is set up.  
  */
 
 /**
@@ -235,30 +231,19 @@ void setup()
   attachInterrupt(LOCAL_BTN_GPIO_PIN, button_press, RISING); 
 
   /**
-   * @brief Function for Defining which IO shall wake the MCU from deep sleep
-   * @details This function will allow an IO pin (RTC1-5) 
-   * to wake the processor from deep sleep mode
-   * It's unclear if allowing the processor to be
-   * awoken from deep sleep in this manner eats more 
-   * power. 
-   * 
-   * If the "mask" version is used, the device will almost 
-   * immediately wake up (BAD).  The third option allows for 
-   * proper sleep operation, however, that routine doesn't
-   * wake up the processor like we want.  
-   * I also learned that the ESP32C3 does not support 
-   * RTC wakeup, so we need to be careful when pulling examples
-   * from online
-   * The ESP32 Wiki mentions that GPIO wakeup is for ***light sleep***
-   * If we want to wake the processor from deep sleep, then
-   * we'll have to use a different processor
+   * @brief Enable GPIO3 wakeup from deep sleep.
+   * @details The ESP32-C3 supports GPIO deep sleep
+   * wakeup on GPIO0 through GPIO5.
+   *
+   * The wakeup mask is zero-based.
+   * GPIO3 = (1ULL << 3) = 0x08.
+   *
+   * The push button is active HIGH.
    */
-  //                                  A mask value needs to be passed in (empirically found to be one-based)
-  //                                     |                  Parameter for the input signal   
-  //                                     |                     |
-  //                                     |                     |
-  // esp_deep_sleep_enable_gpio_wakeup(1 << (INTERRUPT_PIN + 1), ESP_GPIO_WAKEUP_GPIO_HIGH);  
-  // esp_deep_sleep_enable_gpio_wakeup(GPIO_NUM_1, ESP_GPIO_WAKEUP_GPIO_HIGH);
+    esp_deep_sleep_enable_gpio_wakeup(
+        (1ULL << INTERRUPT_PIN),
+        ESP_GPIO_WAKEUP_GPIO_HIGH
+    );
   
   /**
    * Remaining initialization functions

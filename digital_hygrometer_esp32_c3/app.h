@@ -91,7 +91,7 @@
 /**
  * Button related
  */
-#define LOCAL_BTN_GPIO_PIN        6
+#define LOCAL_BTN_GPIO_PIN        3
 #define SHORT_PRESS_50MS_EVENTS   20      // 20 of these in a second
 #define LONG_PRESS_50MS_EVENTS    60      // 20 of these in a second
 
@@ -99,7 +99,7 @@
  * Interrupt / button pin
  * 
  */
-#define INTERRUPT_PIN               LOCAL_BTN_GPIO_PIN    //RTC pins are GPIO0-GPIO3; the button ties to IO1, so the mask shall be 1
+#define INTERRUPT_PIN               LOCAL_BTN_GPIO_PIN    //RTC pins are GPIO0-GPIO3; the button ties to IO3, so the mask shall be 1000 (8d)
 
 /**
  * General parameters related 
