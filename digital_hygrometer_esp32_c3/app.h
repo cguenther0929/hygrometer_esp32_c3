@@ -46,7 +46,7 @@
 
 // ==============================
 // ==============================
-#define     SW_VER_STRING       "1.1.0" 
+#define     SW_VER_STRING       "1.2.0" 
 // ==============================ks
 // ==============================
 
@@ -66,7 +66,7 @@
  * Set to true to 
  * enable logging
  */
-#define ENABLE_LOGGING          false
+#define ENABLE_LOGGING          true
 
 /**
  * Health LED
@@ -91,7 +91,7 @@
 /**
  * Button related
  */
-#define LOCAL_BTN_GPIO_PIN        1
+#define LOCAL_BTN_GPIO_PIN        6
 #define SHORT_PRESS_50MS_EVENTS   20      // 20 of these in a second
 #define LONG_PRESS_50MS_EVENTS    60      // 20 of these in a second
 
@@ -113,8 +113,7 @@
 #define SENSOR_2                    2
 
 /* Define IO */
-#define nSENSOR_PWR_EN              3
-#define SENSOR_MUX_RST_LINE         9
+#define nSENSOR_PWR_EN              1
 
 typedef enum State {
   STATE_SLEEP,
