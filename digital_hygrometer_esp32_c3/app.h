@@ -46,7 +46,7 @@
 
 // ==============================
 // ==============================
-#define     SW_VER_STRING       "1.2.0" 
+#define     SW_VER_STRING       "1.2.1" 
 // ==============================ks
 // ==============================
 
@@ -66,7 +66,7 @@
  * Set to true to 
  * enable logging
  */
-#define ENABLE_LOGGING          true
+#define ENABLE_LOGGING          false
 
 /**
  * Health LED
